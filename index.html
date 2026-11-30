@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARSIP KOPI — Katalog & Ensiklopedia Varietas Kopi Dunia</title>
+  
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F7F4EF',
+            parchmentDark: '#EFECE6',
+            espresso: '#1E1611',
+            roast: '#4A3525',
+            terracotta: '#B85D3B',
+            coffeeLeaf: '#3A5A40',
+            borderHairline: '#D6CEC2',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tekstur kertas organik halus & gaya editorial */
+    body {
+      background-color: #F7F4EF;
+      color: #1E1611;
+      background-image: radial-gradient(rgba(30, 22, 17, 0.045) 1px, transparent 0);
+      background-size: 24px 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scrollbar custom minimalis */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFECE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B8A99A;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4A3525;
+    }
+
+    /* Efek kartu spesimen arsip */
+    .specimen-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .specimen-card:hover {
+      transform: translateY(-3px);
+      border-color: #1E1611;
+      box-shadow: 4px 4px 0px #1E1611;
+    }
+
+    /* Hide scrollbar untuk filter bar horizontal di mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animasi Modal */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-backdrop {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    .modal-panel {
+      animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-terracotta selection:text-parchment">
+
+  <!-- Sticky Editorial Header -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-borderHairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand / Masthead -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-8 h-8 border border-espresso flex items-center justify-center rounded-sm bg-espresso text-parchment font-serif font-bold text-lg tracking-tighter group-hover:bg-terracotta group-hover:border-terracotta transition-colors">
+            A
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso block leading-none">ARSIP KOPI</span>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-roast/80 hidden sm:block">Jurnal & Indeks Spesimen Dunia</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-wider text-roast">
+          <a href="#katalog" class="hover:text-terracotta transition-colors py-1 border-b border-transparent hover:border-terracotta">01. Indeks Katalog</a>
+          <a href="#spesies" class="hover:text-terracotta transition-colors py-1 border-b border-transparent hover:border-terracotta">02. Taksonomi Spesies</a>
+          <a href="#kamus-rasa" class="hover:text-terracotta transition-colors py-1 border-b border-transparent hover:border-terracotta">03. Leksikon Rasa</a>
+        </nav>
+
+        <!-- Issue Badge -->
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-[11px] px-2.5 py-1 border border-borderHairline bg-parchmentDark text-roast rounded-sm">
+            EDISI IV • <span id="total-count-badge">16</span> SPESIMEN
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Asymmetric Editorial Hero Section -->
+  <section class="border-b border-borderHairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        
+        <!-- Left Column: Grounded Roastery & Brewing Notes -->
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <div>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-espresso leading-[1.08] tracking-tight mb-6">
+              Mengenal Karakter Biji Kopi dari Kebun ke Cangkir.
+            </h1>
+            <p class="text-base sm:text-lg text-roast leading-relaxed max-w-2xl mb-6">
+              Beda ketinggian tanam dan cara petani mengolah buah kopi pascapanen akan menghasilkan rasa seduhan yang jauh berbeda. Di halaman ini, kami mengumpulkan catatan 16 jenis kopi dunia dan Nusantara—lengkap dengan karakter rasa (<em>tasting notes</em>), metode proses seperti <em>washed</em>, <em>natural</em>, hingga <em>giling basah</em>, serta saran alat seduhnya.
+            </p>
+
+            <!-- Practical Roastery Quick-Index Notes -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 py-4 px-4 bg-parchmentDark/80 border border-borderHairline rounded-sm mb-8 max-w-2xl">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-roast/75 block">Koleksi</span>
+                <span class="font-serif text-xl sm:text-2xl font-bold text-espresso">16 Varietas</span>
+              </div>
+              <div class="border-l border-borderHairline pl-3 sm:pl-6">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-roast/75 block">Klasifikasi</span>
+                <span class="font-serif text-xl sm:text-2xl font-bold text-espresso">4 Spesies</span>
+              </div>
+              <div class="border-l border-borderHairline pl-3 sm:pl-6">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-roast/75 block">Cakupan</span>
+                <span class="font-serif text-xl sm:text-2xl font-bold text-espresso">3 Kawasan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action & Editorial Metadata -->
+          <div class="pt-6 border-t border-borderHairline flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-3">
+              <a href="#katalog" class="px-5 py-2.5 bg-espresso text-parchment font-mono text-xs uppercase tracking-wider rounded-sm hover:bg-terracotta transition-colors">
+                Lihat Daftar Kopi ↓
+              </a>
+              <a href="#spesies" class="px-5 py-2.5 border border-espresso text-espresso font-mono text-xs uppercase tracking-wider rounded-sm hover:bg-parchmentDark transition-colors">
+                Beda Arabika &amp; Robusta
+              </a>
+            </div>
+            <div class="font-mono text-xs text-roast/80">
+              <span>PANDUAN SEDUH &amp; ROASTERY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Featured Specimen Preview Card -->
+        <div class="lg:col-span-5">
+          <div class="border border-espresso bg-parchmentDark p-4 sm:p-5 rounded-sm relative">
+            <div class="flex items-center justify-between border-b border-borderHairline pb-3 mb-4 font-mono text-xs text-roast">
+              <span>PILIHAN MINGGU INI // #005</span>
+              <span class="text-coffeeLeaf font-medium">INDONESIA</span>
+            </div>
+            
+            <div class="aspect-[16/10] w-full overflow-hidden rounded-sm border border-borderHairline mb-4 bg-espresso/5">
+              <img 
+                src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80" 
+                alt="Seduhan Kopi Sumatra Mandheling"
+                onerror="handleImageFallback(this, 'Sumatra Mandheling', 'Arabika • Indonesia')"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+
+            <div class="flex items-baseline justify-between gap-2 mb-1">
+              <h2 class="font-serif text-2xl font-bold text-espresso">Sumatra Mandheling</h2>
+              <span class="font-mono text-xs text-terracotta">1.100–1.600 MDPL</span>
+            </div>
+            <p class="text-sm text-roast leading-relaxed mb-4">
+              Diolah memakai metode tradisional <em>Giling Basah</em> yang umum di Sumatera. Hasil seduhannya kental di mulut, tingkat asamnya rendah, dan punya jejak rasa rempah serta cokelat hitam.
+            </p>
+            <button onclick="openModalById(5)" class="w-full py-2 border border-espresso text-espresso font-mono text-xs uppercase tracking-wider hover:bg-espresso hover:text-parchment transition-colors rounded-sm">
+              Baca Catatan Kopi #005 →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog & Interactive Controls Section -->
+  <main id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-espresso mb-8">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-1">BAGIAN 01 // DIREKTORI</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">Indeks Spesimen Kopi Dunia</h2>
+      </div>
+      <p class="font-mono text-xs text-roast">
+        Menampilkan <span id="visible-count" class="font-bold text-espresso">16</span> dari 16 varietas terkurasi
+      </p>
+    </div>
+
+    <!-- Filter, Search & Sort Control Panel -->
+    <div class="bg-parchmentDark border border-borderHairline p-4 sm:p-6 rounded-sm mb-8 space-y-5">
+      
+      <!-- Top Row: Search & Sort -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <!-- Real-time Search -->
+        <div class="md:col-span-7 relative">
+          <label for="search-input" class="block font-mono text-[11px] uppercase tracking-wider text-roast mb-1.5">
+            Pencarian Spesimen (Nama, Negara, atau Profil Rasa)
+          </label>
+          <div class="relative">
+            <input 
+              type="text" 
+              id="search-input" 
+              placeholder="Contoh: floral, cokelat, Indonesia, Ethiopia, madu..."
+              class="w-full pl-10 pr-9 py-2.5 bg-parchment border border-borderHairline rounded-sm text-sm text-espresso placeholder:text-roast/50 focus:outline-none focus:border-espresso transition-colors"
+            />
+            <svg class="w-4 h-4 text-roast/70 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+            </svg>
+            <button id="clear-search" class="hidden absolute right-3 top-2.5 text-roast/60 hover:text-espresso font-mono text-xs px-1" title="Hapus pencarian">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="md:col-span-5">
+          <label for="sort-select" class="block font-mono text-[11px] uppercase tracking-wider text-roast mb-1.5">
+            Urutkan Arsip Berdasarkan
+          </label>
+          <select 
+            id="sort-select"
+            class="w-full px-3.5 py-2.5 bg-parchment border border-borderHairline rounded-sm text-sm text-espresso font-medium focus:outline-none focus:border-espresso cursor-pointer"
+          >
+            <option value="index-asc">Nomor Indeks Katalog (#001 – #016)</option>
+            <option value="acidity-desc">Tingkat Keasaman (Tertinggi ke Rendah)</option>
+            <option value="body-desc">Tingkat Body / Kekentalan (Tertebal)</option>
+            <option value="altitude-desc">Ketinggian Tumbuh MDPL (Tertinggi)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Species Pills & Region Pills -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-3 border-t border-borderHairline">
+        <!-- Species Filter -->
+        <div>
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-roast mb-2">Filter Spesies Botani</span>
+          <div id="species-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button data-species="all" class="filter-species-btn active px-3.5 py-1.5 rounded-sm font-mono text-xs border border-espresso bg-espresso text-parchment whitespace-nowrap transition-colors">
+              Semua Spesies
+            </button>
+            <button data-species="Arabika" class="filter-species-btn px-3.5 py-1.5 rounded-sm font-mono text-xs border border-borderHairline bg-parchment text-roast hover:border-espresso whitespace-nowrap transition-colors">
+              Arabika
+            </button>
+            <button data-species="Robusta" class="filter-species-btn px-3.5 py-1.5 rounded-sm font-mono text-xs border border-borderHairline bg-parchment text-roast hover:border-espresso whitespace-nowrap transition-colors">
+              Robusta
+            </button>
+            <button data-species="Liberika" class="filter-species-btn px-3.5 py-1.5 rounded-sm font-mono text-xs border border-borderHairline bg-parchment text-roast hover:border-espresso whitespace-nowrap transition-colors">
+              Liberika
+            </button>
+            <button data-species="Excelsa" class="filter-species-btn px-3.5 py-1.5 rounded-sm font-mono text-xs border border-borderHairline bg-parchment text-roast hover:border-espresso whitespace-nowrap transition-colors">
+              Excelsa
+            </button>
+          </div>
+        </div>
+
+        <!-- Region Filter -->
+        <div>
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-roast mb-2">Filter Wilayah Geografis</span>
+          <div id="region-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button data-region="all" class="filter-region-btn active px-3.5 py-1.5 rounded-sm font-mono text-xs border border-espresso bg-espresso text-parchment whitespace-nowrap transition-colors">
+              Semua Wilayah
+            </button>
+            <button data-region="Asia & Pasifik" class="filter-region-btn px-3.5 py-1.5 rounded-sm font-mono text-xs border border-borderHairline bg-parchment text-roast hover:border-espresso whitespace-nowrap transition-colors">
+              Asia & Pasifik
+            </button>
+            <button data-region="Afrika & Timur Tengah" class="filter-region-btn px-3.5 py-1.5 rounded-sm font-mono text-xs border border-borderHairline bg-parchment text-roast hover:border-espresso whitespace-nowrap transition-colors">
+              Afrika & Timur Tengah
+            </button>
+            <button data-region="Amerika Latin & Karibia" class="filter-region-btn px-3.5 py-1.5 rounded-sm font-mono text-xs border border-borderHairline bg-parchment text-roast hover:border-espresso whitespace-nowrap transition-colors">
+              Amerika Latin & Karibia
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specimen Grid -->
+    <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+      <!-- Cards injected dynamically via JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden border border-borderHairline bg-parchmentDark p-12 text-center rounded-sm">
+      <p class="font-serif text-2xl text-espresso mb-2">Tidak ada spesimen kopi yang cocok dengan filter Anda.</p>
+      <p class="text-sm text-roast mb-6">Coba gunakan kata kunci rasa yang lebih umum atau atur ulang filter wilayah dan spesies.</p>
+      <button onclick="resetAllFilters()" class="px-5 py-2.5 bg-espresso text-parchment font-mono text-xs uppercase tracking-wider rounded-sm hover:bg-terracotta transition-colors">
+        Atur Ulang Semua Filter
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Section 02: Comparative Taxonomy of 4 Major Coffee Species -->
+  <section id="spesies" class="border-t border-borderHairline bg-parchmentDark py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-1">BAGIAN 02 // TAKSONOMI BOTANI</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mb-3">Empat Pilar Spesies Kopi Dunia</h2>
+        <p class="text-roast text-sm sm:text-base leading-relaxed">
+          Dari lebih dari 120 spesies dalam genus <em>Coffea</em>, hanya empat spesies utama yang dibudidayakan secara luas untuk perdagangan dan konsumsi global. Masing-masing memiliki struktur kromosom, ketahanan iklim, dan karakter kimiawi yang berbeda.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 1. Arabica -->
+        <article class="bg-parchment border border-borderHairline p-6 rounded-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-roast border-b border-borderHairline pb-3 mb-4">
+              <span>GENUS COFFEA</span>
+              <span class="text-coffeeLeaf font-semibold">~60% PRODUKSI</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-espresso mb-1">Coffea arabica</h3>
+            <p class="font-mono text-[11px] text-terracotta uppercase tracking-wider mb-4">Arabika • Dataran Tinggi</p>
+            <p class="text-sm text-roast leading-relaxed mb-5">
+              Berasal dari dataran tinggi Ethiopia. Memiliki kadar lipid dan gula hampir dua kali lipat dibanding Robusta, menghasilkan spektrum aroma kompleks mulai dari floral, buah segar, hingga karamel lembut.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderHairline space-y-1.5 font-mono text-xs text-roast">
+            <div class="flex justify-between"><span>Kafein:</span><span class="text-espresso font-medium">0.8% – 1.4%</span></div>
+            <div class="flex justify-between"><span>Elevasi Ideal:</span><span class="text-espresso font-medium">1.000 – 2.200 MDPL</span></div>
+            <div class="flex justify-between"><span>Bentuk Biji:</span><span class="text-espresso font-medium">Lonjong, belahan S</span></div>
+          </div>
+        </article>
+
+        <!-- 2. Robusta -->
+        <article class="bg-parchment border border-borderHairline p-6 rounded-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-roast border-b border-borderHairline pb-3 mb-4">
+              <span>GENUS COFFEA</span>
+              <span class="text-coffeeLeaf font-semibold">~38% PRODUKSI</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-espresso mb-1">Coffea canephora</h3>
+            <p class="font-mono text-[11px] text-terracotta uppercase tracking-wider mb-4">Robusta • Tangguh & Tebal</p>
+            <p class="text-sm text-roast leading-relaxed mb-5">
+              Tumbuh subur di dataran rendah tropis dan tahan terhadap hama berkat kandungan asam klorogenat dan kafein tinggi. Menghasilkan body yang berat, pahit cokelat gelap tegas, dan krema tebal pada espresso.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderHairline space-y-1.5 font-mono text-xs text-roast">
+            <div class="flex justify-between"><span>Kafein:</span><span class="text-espresso font-medium">1.7% – 3.5%</span></div>
+            <div class="flex justify-between"><span>Elevasi Ideal:</span><span class="text-espresso font-medium">200 – 800 MDPL</span></div>
+            <div class="flex justify-between"><span>Bentuk Biji:</span><span class="text-espresso font-medium">Membulat, belahan lurus</span></div>
+          </div>
+        </article>
+
+        <!-- 3. Liberica -->
+        <article class="bg-parchment border border-borderHairline p-6 rounded-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-roast border-b border-borderHairline pb-3 mb-4">
+              <span>GENUS COFFEA</span>
+              <span class="text-coffeeLeaf font-semibold">&lt; 2% PRODUKSI</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-espresso mb-1">Coffea liberica</h3>
+            <p class="font-mono text-[11px] text-terracotta uppercase tracking-wider mb-4">Liberika • Kopi Nangka</p>
+            <p class="text-sm text-roast leading-relaxed mb-5">
+              Berasal dari Afrika Barat namun berkembang ikonik di Malaysia, Filipina (Barako), dan Jambi (Indonesia). Pohonnya menjulang tinggi dengan biji besar asimetris dan aroma buah nangka matang serta kayu manis.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderHairline space-y-1.5 font-mono text-xs text-roast">
+            <div class="flex justify-between"><span>Kafein:</span><span class="text-espresso font-medium">1.2% – 1.5%</span></div>
+            <div class="flex justify-between"><span>Elevasi Ideal:</span><span class="text-espresso font-medium">0 – 600 MDPL (Gambut)</span></div>
+            <div class="flex justify-between"><span>Bentuk Biji:</span><span class="text-espresso font-medium">Besar, asimetris</span></div>
+          </div>
+        </article>
+
+        <!-- 4. Excelsa -->
+        <article class="bg-parchment border border-borderHairline p-6 rounded-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-roast border-b border-borderHairline pb-3 mb-4">
+              <span>SUB-SPESIES LIBERICA</span>
+              <span class="text-coffeeLeaf font-semibold">&lt; 1% PRODUKSI</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-espresso mb-1">Coffea excelsa</h3>
+            <p class="font-mono text-[11px] text-terracotta uppercase tracking-wider mb-4">Excelsa • Kompleks & Tart</p>
+            <p class="text-sm text-roast leading-relaxed mb-5">
+              Secara botani diklasifikasikan ulang sebagai varietas dari <em>C. liberica</em>, namun memiliki profil seduh unik: menggabungkan keasaman buah segar (tart) khas sangrai terang dengan kedalaman rasa gelap di akhir.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderHairline space-y-1.5 font-mono text-xs text-roast">
+            <div class="flex justify-between"><span>Kafein:</span><span class="text-espresso font-medium">1.0% – 1.3%</span></div>
+            <div class="flex justify-between"><span>Elevasi Ideal:</span><span class="text-espresso font-medium">300 – 1.000 MDPL</span></div>
+            <div class="flex justify-between"><span>Bentuk Biji:</span><span class="text-espresso font-medium">Lebih kecil dari Liberika</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 03: Tasting Notes Lexicon -->
+  <section id="kamus-rasa" class="border-t border-borderHairline py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-borderHairline mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-1">BAGIAN 03 // LEKSIKON SENSORI</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">Kamus Istilah Cita Rasa & Proses</h2>
+        </div>
+        <p class="text-sm text-roast max-w-md">
+          Panduan ringkas memahami deskriptor aroma dan teknik pascapanen yang tercantum pada setiap kartu spesimen.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
+        <div class="border-l-2 border-terracotta pl-4">
+          <h4 class="font-serif text-xl font-bold text-espresso mb-1">Acidity (Keasaman Cerah)</h4>
+          <p class="text-sm text-roast leading-relaxed">
+            Bukan rasa asam basi, melainkan sensasi segar yang hidup di sisi lidah—menyerupai jeruk bergamot, apel hijau, atau beri merah yang memberi struktur pada kopi dataran tinggi.
+          </p>
+        </div>
+
+        <div class="border-l-2 border-coffeeLeaf pl-4">
+          <h4 class="font-serif text-xl font-bold text-espresso mb-1">Body / Mouthfeel (Kekentalan)</h4>
+          <p class="text-sm text-roast leading-relaxed">
+            Bobot fisik dan tekstur cairan kopi di langit-langit mulut, mulai dari ringan seperti teh melati (<em>tea-like</em>) hingga kental pekat seperti sirup atau cokelat leleh.
+          </p>
+        </div>
+
+        <div class="border-l-2 border-espresso pl-4">
+          <h4 class="font-serif text-xl font-bold text-espresso mb-1">Giling Basah (Wet-Hulled)</h4>
+          <p class="text-sm text-roast leading-relaxed">
+            Metode pascapanen khas Nusantara di mana kulit tanduk (<em>parchment</em>) dikupas saat kadar air biji masih 30–35%, menghasilkan warna biji hijau kebiruan dan profil rasa rempah earthy.
+          </p>
+        </div>
+
+        <div class="border-l-2 border-espresso pl-4">
+          <h4 class="font-serif text-xl font-bold text-espresso mb-1">Washed Process (Proses Cuci)</h4>
+          <p class="text-sm text-roast leading-relaxed">
+            Daging buah ceri kopi dibersihkan sepenuhnya menggunakan fermentasi air sebelum penjemuran. Menonjolkan kejernihan rasa asli (<em>terroir</em>) dan keasaman yang bersih.
+          </p>
+        </div>
+
+        <div class="border-l-2 border-terracotta pl-4">
+          <h4 class="font-serif text-xl font-bold text-espresso mb-1">Natural / Dry Process</h4>
+          <p class="text-sm text-roast leading-relaxed">
+            Buah ceri kopi utuh dijemur langsung di bawah matahari. Gula dari daging buah meresap ke dalam biji, menciptakan aroma buah tropis matang, anggur, dan rasa manis intens.
+          </p>
+        </div>
+
+        <div class="border-l-2 border-coffeeLeaf pl-4">
+          <h4 class="font-serif text-xl font-bold text-espresso mb-1">Honey Process (Miel)</h4>
+          <p class="text-sm text-roast leading-relaxed">
+            Sebagian lapisan lendir (<em>mucilage</em>) dibiarkan menempel saat biji dijemur. Menghasilkan keseimbangan harmonis antara kejernihan proses washed dan manisnya proses natural.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Footer -->
+  <footer class="border-t border-espresso bg-espresso text-parchment/90 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-parchment/15">
+        <div>
+          <span class="font-serif text-2xl font-bold tracking-tight text-parchment block">ARSIP KOPI</span>
+          <p class="font-mono text-xs text-parchment/60 mt-1">Katalog & Ensiklopedia Spesimen Kopi Dunia — Edisi Kurasi Mandiri</p>
+        </div>
+        <div class="flex flex-wrap gap-6 font-mono text-xs text-parchment/70">
+          <a href="#katalog" class="hover:text-parchment transition-colors">Indeks Katalog</a>
+          <a href="#spesies" class="hover:text-parchment transition-colors">Taksonomi Spesies</a>
+          <a href="#kamus-rasa" class="hover:text-parchment transition-colors">Leksikon Rasa</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-[11px] text-parchment/50">
+        <p>Disusun untuk pencinta kopi, penyeduh rumahan, dan penjelajah rasa.</p>
+        <p>DATA SENSORI & ELEVASI MERUJUK PADA STANDAR SPECIALTY COFFEE</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Specimen Detail Modal (Editorial Dossier) -->
+  <div id="specimen-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-espresso/75 backdrop-blur-xs modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-parchment border border-espresso w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-sm shadow-2xl modal-panel relative">
+      
+      <!-- Sticky Top Bar inside Modal -->
+      <div class="sticky top-0 z-20 bg-parchment/95 backdrop-blur-sm border-b border-borderHairline px-5 sm:px-8 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3 font-mono text-xs">
+          <span id="modal-index" class="font-bold text-terracotta">#001</span>
+          <span class="text-borderHairline">|</span>
+          <span id="modal-species-badge" class="uppercase tracking-wider text-espresso font-medium">ARABIKA</span>
+          <span class="text-borderHairline hidden sm:inline">|</span>
+          <span id="modal-region-badge" class="hidden sm:inline text-roast">AFRIKA & TIMUR TENGAH</span>
+        </div>
+        <button id="close-modal-btn" class="px-3 py-1 border border-espresso text-espresso font-mono text-xs uppercase hover:bg-espresso hover:text-parchment transition-colors rounded-sm">
+          Tutup [ESC]
+        </button>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div id="modal-content" class="p-5 sm:p-8">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript: Data & Application Logic -->
+  <script>
+    /**
+     * Database 16 Varietas & Jenis Kopi Dunia
+     * Lengkap dengan data botani, ketinggian, skor sensori (1-10), metode seduh, dan gambar terkurasi.
+     */
+    const coffeeCatalog = [
+      {
+        id: 1,
+        indexCode: "#001",
+        name: "Ethiopian Yirgacheffe",
+        species: "Arabika",
+        variety: "Ethiopian Heirloom",
+        origin: "Yirgacheffe, Gedeo, Ethiopia",
+        region: "Afrika & Timur Tengah",
+        altitude: "1.750 – 2.200 MDPL",
+        altitudeNumeric: 2200,
+        process: "Washed (Proses Cuci)",
+        roastLevel: "Light – Medium Light",
+        brewTemp: "92°C – 94°C",
+        tastingNotes: ["Floral", "Melati", "Bergamot", "Lemon Segar"],
+        shortDesc: "Kopi legendaris dari tempat kelahiran Arabika dengan aroma bunga melati yang memikat dan keasaman sitrus sebersih teh.",
+        fullHistory: "Tumbuh di hutan-hutan teduh distrik Gedeo di Ethiopia selatan, Yirgacheffe dianggap sebagai tolok ukur kopi aromatik dunia. Varietas pusaka (Heirloom) yang tumbuh secara organik di ketinggian ekstrem menghasilkan perkembangan gula biji yang lambat sehingga memunculkan karakter bunga putih dan teh hitam bergamot yang sangat jernih.",
+        metrics: {
+          acidity: 9,
+          body: 4,
+          sweetness: 8,
+          caffeine: 4
+        },
+        brewMethods: ["Pour Over (V60)", "Chemex", "AeroPress", "Kalita Wave"],
+        image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 2,
+        indexCode: "#002",
+        name: "Colombian Supremo Huila",
+        species: "Arabika",
+        variety: "Caturra, Castillo, Colombia",
+        origin: "San Agustín, Huila, Kolombia",
+        region: "Amerika Latin & Karibia",
+        altitude: "1.500 – 1.900 MDPL",
+        altitudeNumeric: 1900,
+        process: "Washed (Proses Cuci)",
+        roastLevel: "Medium",
+        brewTemp: "91°C – 93°C",
+        tastingNotes: ["Karamel", "Cokelat Susu", "Apel Merah", "Seimbang"],
+        shortDesc: "Klasik Amerika Selatan yang harmonis dengan rasa manis karamel lembut, cokelat susu, dan kesegaran apel merah yang renyah.",
+        fullHistory: "Istilah 'Supremo' merujuk pada ukuran layar biji terbesar (screen 17–18) di Kolombia. Wilayah Huila yang dikelilingi pegunungan Andes dan tanah vulkanik subur memanen kopi dua kali setahun, menghasilkan cangkir dengan keseimbangan sempurna antara rasa manis gula tebu (panela) dan keasaman buah yang ramah.",
+        metrics: {
+          acidity: 7,
+          body: 7,
+          sweetness: 8,
+          caffeine: 5
+        },
+        brewMethods: ["Pour Over (V60)", "Drip / Filter", "AeroPress", "Espresso"],
+        image: "https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 3,
+        indexCode: "#003",
+        name: "Jamaican Blue Mountain",
+        species: "Arabika",
+        variety: "Typica",
+        origin: "Blue Mountains, Jamaika",
+        region: "Amerika Latin & Karibia",
+        altitude: "1.000 – 1.700 MDPL",
+        altitudeNumeric: 1700,
+        process: "Washed (Proses Cuci)",
+        roastLevel: "Medium",
+        brewTemp: "90°C – 92°C",
+        tastingNotes: ["Kacang Panggang", "Herbal Manis", "Cokelat Halus", "Lembut"],
+        shortDesc: "Salah satu kopi paling langka dan halus di dunia, hampir tanpa rasa pahit dengan tekstur selembut sutra.",
+        fullHistory: "Ditanam di lereng berkabut pegunungan Blue Mountain yang sejuk antara Kingston dan Port Maria, curah hujan tinggi membuat buah kopi matang jauh lebih lambat dibanding wilayah lain. Secara tradisional dikemas dalam tong kayu ek (bukan karung goni), kopi ini terkenal karena kelembutan luar biasa dan keseimbangan tanpa tepi tajam.",
+        metrics: {
+          acidity: 5,
+          body: 6,
+          sweetness: 8,
+          caffeine: 4
+        },
+        brewMethods: ["Siphon", "Chemex", "French Press", "Pour Over"],
+        image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 4,
+        indexCode: "#004",
+        name: "Panama Geisha (Gesha)",
+        species: "Arabika",
+        variety: "Gesha / Geisha",
+        origin: "Boquete, Chiriquí, Panama",
+        region: "Amerika Latin & Karibia",
+        altitude: "1.600 – 1.950 MDPL",
+        altitudeNumeric: 1950,
+        process: "Washed / Natural",
+        roastLevel: "Light",
+        brewTemp: "93°C – 95°C",
+        tastingNotes: ["Melati", "Persik Matang", "Madu", "Jeruk Mandarin"],
+        shortDesc: "Varietas paling prestisius dalam kompetisi kopi dunia dengan kompleksitas aroma bunga dan buah batu yang menyerupai parfum.",
+        fullHistory: "Berasal dari desa Gesha di Ethiopia barat daya sebelum dibawa ke Kosta Rika dan menemukan rumah sempurnanya di lereng gunung berapi Barú, Boquete, Panama. Mikroklimat kabut 'bajareque' memicu profil rasa yang sangat eksplosif: bunga jeruk, buah persik kuning, dan madu liar.",
+        metrics: {
+          acidity: 9,
+          body: 5,
+          sweetness: 9,
+          caffeine: 4
+        },
+        brewMethods: ["Pour Over (V60)", "Origami Dripper", "Chemex"],
+        image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 5,
+        indexCode: "#005",
+        name: "Sumatra Mandheling",
+        species: "Arabika",
+        variety: "Typica, Catimor, Sigarar Utang",
+        origin: "Mandailing & Tapanuli, Sumatera Utara, Indonesia",
+        region: "Asia & Pasifik",
+        altitude: "1.100 – 1.600 MDPL",
+        altitudeNumeric: 1600,
+        process: "Giling Basah (Wet-Hulled)",
+        roastLevel: "Medium Dark",
+        brewTemp: "89°C – 92°C",
+        tastingNotes: ["Tanah Basah (Earthy)", "Rempah", "Cokelat Hitam", "Tembakau Manis"],
+        shortDesc: "Ikon kopi Indonesia bertubuh tebal pekat dengan keasaman rendah dan kedalaman rasa rempah hutan tropis.",
+        fullHistory: "Dinamai berdasarkan masyarakat Mandailing di Sumatera Utara. Keunikan Mandheling lahir dari teknik pascapanen Giling Basah yang mengupas kulit tanduk saat biji masih setengah basah, mempercepat oksidasi dan menghasilkan body yang sangat berat, bertekstur kental, serta aroma cedar dan cokelat pekat.",
+        metrics: {
+          acidity: 3,
+          body: 10,
+          sweetness: 6,
+          caffeine: 5
+        },
+        brewMethods: ["French Press", "Kopi Tubruk", "Espresso", "Moka Pot"],
+        image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 6,
+        indexCode: "#006",
+        name: "Toraja Kalosi",
+        species: "Arabika",
+        variety: "S795 (Jember), Typica",
+        origin: "Tana Toraja & Enrekang, Sulawesi Selatan, Indonesia",
+        region: "Asia & Pasifik",
+        altitude: "1.400 – 1.800 MDPL",
+        altitudeNumeric: 1800,
+        process: "Giling Basah / Semi-Washed",
+        roastLevel: "Medium",
+        brewTemp: "90°C – 93°C",
+        tastingNotes: ["Kayu Manis", "Gula Aren", "Kakao", "Keasaman Lembut"],
+        shortDesc: "Permata dari pegunungan Sulawesi yang memadukan kemewahan rempah kayu manis dengan manisnya gula aren yang bersih.",
+        fullHistory: "Kalosi merupakan kota pasar bersejarah tempat biji kopi dari pegunungan tinggi Tana Toraja dikumpulkan. Dibandingkan Sumatra, Toraja Kalosi cenderung memiliki profil yang lebih bersih (clean finish) namun tetap mempertahankan kekayaan rasa rempah hangat, gula aren, dan keasaman buah yang lembut.",
+        metrics: {
+          acidity: 5,
+          body: 8,
+          sweetness: 8,
+          caffeine: 5
+        },
+        brewMethods: ["Pour Over (Kalita)", "AeroPress", "French Press", "Tubruk Halus"],
+        image: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 7,
+        indexCode: "#007",
+        name: "Kopi Luwak (Civet Coffee)",
+        species: "Arabika",
+        variety: "Typica / Ateng",
+        origin: "Aceh Gayo, Bali Kintamani & Lampung, Indonesia",
+        region: "Asia & Pasifik",
+        altitude: "1.200 – 1.600 MDPL",
+        altitudeNumeric: 1600,
+        process: "Fermentasi Enzimatik Alami & Cuci",
+        roastLevel: "Medium",
+        brewTemp: "90°C – 92°C",
+        tastingNotes: ["Karamel Halus", "Cokelat Susu", "Kacang", "Rendah Asam"],
+        shortDesc: "Kopi unik hasil seleksi buah ceri matang oleh luwak liar yang melalui fermentasi enzim pencernaan alami sehingga sangat lembut.",
+        fullHistory: "Muncul pada era kolonial ketika petani lokal menemukan biji kopi utuh di hutan yang telah melewati saluran pencernaan musang luwak (Paradoxurus hermaphroditus). Enzim proteolitik memecah rantai protein yang menyebabkan rasa pahit, menghasilkan seduhan yang sangat halus, manis karamel, dan rendah keasaman. Praktik etis hanya mengambil dari luwak liar di alam bebas.",
+        metrics: {
+          acidity: 3,
+          body: 8,
+          sweetness: 8,
+          caffeine: 4
+        },
+        brewMethods: ["Siphon", "Pour Over", "Kopi Tubruk"],
+        image: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 8,
+        indexCode: "#008",
+        name: "Brazilian Santos / Cerrado",
+        species: "Arabika",
+        variety: "Bourbon, Mundo Novo, Catuai",
+        origin: "Cerrado Mineiro & Pelabuhan Santos, Brasil",
+        region: "Amerika Latin & Karibia",
+        altitude: "800 – 1.300 MDPL",
+        altitudeNumeric: 1300,
+        process: "Natural / Pulped Natural",
+        roastLevel: "Medium – Medium Dark",
+        brewTemp: "90°C – 92°C",
+        tastingNotes: ["Kacang Panggang", "Cokelat Pekat", "Nougat", "Rendah Asam"],
+        shortDesc: "Tulang punggung espresso dunia dengan karakter kacang panggang manis, cokelat pekat, dan krema keemasan yang stabil.",
+        fullHistory: "Brasil adalah produsen kopi terbesar di dunia. Wilayah sabana tropis Cerrado Mineiro memiliki musim kering yang jelas saat panen, memungkinkan metode penjemuran Natural yang konsisten. Hasilnya adalah kopi dengan keasaman sangat rendah, rasa kacang hazelnut panggang, dan kemanisan cokelat yang ideal sebagai single origin maupun basis espresso.",
+        metrics: {
+          acidity: 3,
+          body: 8,
+          sweetness: 7,
+          caffeine: 5
+        },
+        brewMethods: ["Espresso", "Moka Pot", "Cold Brew", "French Press"],
+        image: "https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 9,
+        indexCode: "#009",
+        name: "Kenyan AA",
+        species: "Arabika",
+        variety: "SL28, SL34, Ruiru 11",
+        origin: "Nyeri & Kirinyaga, Lereng Gunung Kenya, Kenya",
+        region: "Afrika & Timur Tengah",
+        altitude: "1.600 – 2.100 MDPL",
+        altitudeNumeric: 2100,
+        process: "Double Washed (Fermentasi Ganda)",
+        roastLevel: "Light – Medium Light",
+        brewTemp: "92°C – 94°C",
+        tastingNotes: ["Blackcurrant", "Beri Merah", "Jeruk Bali", "Winey"],
+        shortDesc: "Kopi paling ekspresif dan berenergi di Afrika Timur dengan ledakan rasa beri hitam dan keasaman tajam menyerupai anggur.",
+        fullHistory: "Kode 'AA' menunjukkan ukuran biji terbesar dalam sistem grading Kenya. Kultivar legendaris SL28 dan SL34 yang ditanam di tanah merah kaya fosfor di sekitar Gunung Kenya, dipadukan dengan proses pencucian ganda selama 72 jam, melahirkan profil rasa blackcurrant, tomat ceri manis, dan keasaman berkilau.",
+        metrics: {
+          acidity: 10,
+          body: 7,
+          sweetness: 7,
+          caffeine: 5
+        },
+        brewMethods: ["Pour Over (V60)", "Japanese Iced Coffee", "AeroPress"],
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 10,
+        indexCode: "#010",
+        name: "Guatemalan Antigua",
+        species: "Arabika",
+        variety: "Bourbon, Caturra, Catuai",
+        origin: "Lembah Antigua, Sacatepéquez, Guatemala",
+        region: "Amerika Latin & Karibia",
+        altitude: "1.500 – 1.700 MDPL",
+        altitudeNumeric: 1700,
+        process: "Washed (Proses Cuci)",
+        roastLevel: "Medium",
+        brewTemp: "91°C – 93°C",
+        tastingNotes: ["Kakao", "Asap Halus (Smoky)", "Rempah Hangat", "Karamel"],
+        shortDesc: "Tumbuh di lembah yang dikelilingi tiga gunung berapi, menawarkan perpaduan elegan antara kakao gelap dan nuansa asap halus.",
+        fullHistory: "Lembah Antigua dikelilingi oleh gunung berapi Agua, Fuego, dan Acatenango. Abu vulkanik yang kaya mineral menjaga kelembapan tanah sepanjang tahun. Kopi dari wilayah ini terkenal dengan struktur rasa berlapis: dimulai dengan keasaman sitrus ringan, diikuti tubuh cokelat pekat, dan ditutup jejak rempah manis.",
+        metrics: {
+          acidity: 6,
+          body: 8,
+          sweetness: 7,
+          caffeine: 5
+        },
+        brewMethods: ["Pour Over", "Drip Machine", "Espresso", "French Press"],
+        image: "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 11,
+        indexCode: "#011",
+        name: "Yemeni Mocha (Mattari)",
+        species: "Arabika",
+        variety: "Old Yemeni Cultivars (Jaadi, Tuffahi)",
+        origin: "Bani Matar, Sana'a, Yaman",
+        region: "Afrika & Timur Tengah",
+        altitude: "1.800 – 2.400 MDPL",
+        altitudeNumeric: 2400,
+        process: "Natural (Jemur di Atap Batu)",
+        roastLevel: "Medium",
+        brewTemp: "91°C – 93°C",
+        tastingNotes: ["Buah Kering", "Anggur Merah", "Kapulaga", "Cokelat Liar"],
+        shortDesc: "Kopi perdagangan tertua di dunia dari terasering batu kering Yaman dengan karakter eksotis buah kismis, rempah, dan cokelat.",
+        fullHistory: "Nama 'Mocha' berasal dari pelabuhan Al-Makha di Laut Merah, gerbang ekspor kopi pertama dunia pada abad ke-15. Bani Matar ('Mattari') menghasilkan biji berukuran kecil dan padat di terasering pegunungan tandus tanpa irigasi buatan, menciptakan rasa liar yang pekat seperti kismis hitam, kapulaga, dan cokelat gelap.",
+        metrics: {
+          acidity: 7,
+          body: 8,
+          sweetness: 8,
+          caffeine: 5
+        },
+        brewMethods: ["Ibrik / Cezve (Turkish)", "Pour Over", "AeroPress"],
+        image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 12,
+        indexCode: "#012",
+        name: "Vietnamese Robusta (Buon Ma Thuot)",
+        species: "Robusta",
+        variety: "Coffea canephora (Robusta)",
+        origin: "Buôn Ma Thuột, Đắk Lắk, Vietnam",
+        region: "Asia & Pasifik",
+        altitude: "500 – 800 MDPL",
+        altitudeNumeric: 800,
+        process: "Natural / Honey Robusta",
+        roastLevel: "Dark",
+        brewTemp: "88°C – 91°C",
+        tastingNotes: ["Cokelat Hitam Pekat", "Pahit Tegas", "Kacang Bakar", "Krema Tebal"],
+        shortDesc: "Kopi berenergi tinggi dari dataran tinggi basal Vietnam dengan karakter berani, pahit cokelat gelap, dan kafein dua kali lipat.",
+        fullHistory: "Dataran Tinggi Tengah Vietnam, khususnya Buôn Ma Thuột di provinsi Đắk Lắk, adalah pusat Robusta terbaik dunia berkat tanah basal merah yang subur. Menjadi jiwa dari budaya Cà Phê Sữa Đá (kopi susu es Vietnam), varietas ini memberikan dorongan kafein kuat dan tekstur kental yang tidak tenggelam saat dipadukan dengan susu kental manis.",
+        metrics: {
+          acidity: 2,
+          body: 10,
+          sweetness: 4,
+          caffeine: 10
+        },
+        brewMethods: ["Vietnamese Phin", "Espresso Blend", "Moka Pot", "Kopi Tubruk"],
+        image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 13,
+        indexCode: "#013",
+        name: "Liberica (Kopi Nangka)",
+        species: "Liberika",
+        variety: "Coffea liberica",
+        origin: "Tanjung Jabung Barat (Jambi, Indonesia) & Johor (Malaysia)",
+        region: "Asia & Pasifik",
+        altitude: "5 – 400 MDPL (Lahan Gambut)",
+        altitudeNumeric: 400,
+        process: "Natural / Semi-Washed",
+        roastLevel: "Medium Dark",
+        brewTemp: "89°C – 92°C",
+        tastingNotes: ["Buah Nangka", "Kayu Manis", "Smoky", "Nektar Bunga"],
+        shortDesc: "Spesies langka dengan ukuran biji raksasa yang tumbuh subur di lahan gambut, memancarkan aroma buah nangka matang yang eksotis.",
+        fullHistory: "Populer di kalangan petani pesisir Sumatera (seperti Liberika Tungkal Komposit di Jambi), Semenanjung Malaysia, dan Filipina (Kapeng Barako). Pohonnya dapat tumbuh setinggi 15 meter. Saat diseduh, Liberika menghadirkan kejutan sensori berupa aroma manis buah nangka dan cempedak yang berpadu dengan jejak kayu bakar.",
+        metrics: {
+          acidity: 4,
+          body: 8,
+          sweetness: 7,
+          caffeine: 5
+        },
+        brewMethods: ["Kopi Tubruk", "French Press", "Vietnamese Phin", "Espresso"],
+        image: "https://images.unsplash.com/photo-1610632380989-680fe40816c6?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 14,
+        indexCode: "#014",
+        name: "Southeast Asian Excelsa",
+        species: "Excelsa",
+        variety: "Coffea liberica var. dewevrei",
+        origin: "Dataran Tinggi Vietnam, Filipina & Jawa Timur",
+        region: "Asia & Pasifik",
+        altitude: "400 – 1.000 MDPL",
+        altitudeNumeric: 1000,
+        process: "Natural",
+        roastLevel: "Medium",
+        brewTemp: "90°C – 93°C",
+        tastingNotes: ["Asam Buah Segar (Tart)", "Plum Gelap", "Kayu Manis", "Berlapis"],
+        shortDesc: "Spesies misterius dengan spektrum rasa kontras: pembukaan asam buah segar khas sangrai terang namun berakhir dalam dan gelap.",
+        fullHistory: "Ditemukan di Afrika Tengah pada awal abad ke-20 sebelum beradaptasi dengan baik di Asia Tenggara. Excelsa sering digunakan oleh para roaster artisanal untuk menambah kompleksitas pada racikan (blend) karena kemampuannya menjembatani nada atas yang asam buah segar dengan nada dasar yang pekat.",
+        metrics: {
+          acidity: 7,
+          body: 6,
+          sweetness: 6,
+          caffeine: 4
+        },
+        brewMethods: ["Pour Over", "AeroPress", "Cold Brew"],
+        image: "https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 15,
+        indexCode: "#015",
+        name: "Hawaii Kona",
+        species: "Arabika",
+        variety: "Kona Typica",
+        origin: "Lereng Hualālai & Mauna Loa, Pulau Besar Hawaii, AS",
+        region: "Asia & Pasifik",
+        altitude: "450 – 900 MDPL",
+        altitudeNumeric: 900,
+        process: "Washed (Proses Cuci)",
+        roastLevel: "Medium",
+        brewTemp: "90°C – 92°C",
+        tastingNotes: ["Gula Merah", "Kacang Macadamia", "Madu", "Lembut"],
+        shortDesc: "Satu-satunya kopi komersial asal Amerika Serikat yang tumbuh di tanah lava hitam dengan rasa manis gula merah dan kacang macadamia.",
+        fullHistory: "Meskipun tumbuh di ketinggian relatif rendah (450–900 MDPL), lintang utara Hawaii dan tutupan awan sore hari yang rutin menciptakan suhu sejuk ideal bagi Kona Typica. Tanah vulkanik muda yang kaya mineral memberikan rasa manis alami seperti gula merah dan kacang macadamia panggang tanpa rasa getir.",
+        metrics: {
+          acidity: 5,
+          body: 6,
+          sweetness: 9,
+          caffeine: 4
+        },
+        brewMethods: ["Chemex", "Pour Over", "Drip Filter", "French Press"],
+        image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 16,
+        indexCode: "#016",
+        name: "Costa Rican Tarrazu",
+        species: "Arabika",
+        variety: "Caturra, Catuai",
+        origin: "Los Santos, Tarrazú, Kosta Rika",
+        region: "Amerika Latin & Karibia",
+        altitude: "1.500 – 1.900 MDPL",
+        altitudeNumeric: 1900,
+        process: "Honey / Washed",
+        roastLevel: "Light – Medium",
+        brewTemp: "92°C – 94°C",
+        tastingNotes: ["Jeruk Segar", "Madu", "Aprikot", "Bersih & Cerah"],
+        shortDesc: "Kopi dataran tinggi Amerika Tengah dengan kejernihan rasa luar biasa, sentuhan madu keemasan, dan kesegaran jeruk manis.",
+        fullHistory: "Kosta Rika melarang penanaman Robusta secara hukum demi menjaga standar kualitas Arabika murni. Wilayah Tarrazú di selatan San José memelopori revolusi 'micro-mill' dan teknik Honey Process, menghasilkan biji padat dengan keasaman sitrus yang bersih dan manis madu yang bertahan lama di tenggorokan.",
+        metrics: {
+          acidity: 8,
+          body: 6,
+          sweetness: 8,
+          caffeine: 5
+        },
+        brewMethods: ["Pour Over (V60)", "Kalita Wave", "AeroPress", "Chemex"],
+        image: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    // State aplikasi
+    let activeSpecies = 'all';
+    let activeRegion = 'all';
+    let searchQuery = '';
+    let sortBy = 'index-asc';
+
+    // Referensi elemen DOM
+    const catalogGrid = document.getElementById('catalog-grid');
+    const emptyState = document.getElementById('empty-state');
+    const visibleCountEl = document.getElementById('visible-count');
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search');
+    const sortSelect = document.getElementById('sort-select');
+    const modalEl = document.getElementById('specimen-modal');
+    const modalContentEl = document.getElementById('modal-content');
+    const modalIndexEl = document.getElementById('modal-index');
+    const modalSpeciesBadgeEl = document.getElementById('modal-species-badge');
+    const modalRegionBadgeEl = document.getElementById('modal-region-badge');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    /**
+     * Fallback SVG Botani Elegan jika gambar eksternal gagal dimuat
+     */
+    function handleImageFallback(imgElement, title, subtitle) {
+      imgElement.onerror = null; // cegah infinite loop
+      const svgString = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <rect width="800" height="500" fill="#EFECE6"/>
+          <rect x="20" y="20" width="760" height="460" fill="none" stroke="#1E1611" stroke-width="1.5"/>
+          <g transform="translate(400, 210)">
+            <ellipse cx="0" cy="0" rx="34" ry="50" fill="#4A3525" transform="rotate(-15)"/>
+            <path d="M -6 -46 Q 12 0 -4 46" fill="none" stroke="#F7F4EF" stroke-width="3.5" stroke-linecap="round" transform="rotate(-15)"/>
+          </g>
+          <text x="400" y="305" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#1E1611" text-anchor="middle">${title}</text>
+          <text x="400" y="335" font-family="monospace" font-size="14" fill="#B85D3B" text-anchor="middle">${subtitle.toUpperCase()}</text>
+        </svg>
+      `;
+      imgElement.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgString);
+    }
+
+    /**
+     * Render kartu spesimen ke dalam grid katalog
+     */
+    function renderCatalog() {
+      // 1. Filter data
+      const filtered = coffeeCatalog.filter(coffee => {
+        const matchSpecies = activeSpecies === 'all' || coffee.species === activeSpecies;
+        const matchRegion = activeRegion === 'all' || coffee.region === activeRegion;
+        
+        const q = searchQuery.toLowerCase().trim();
+        const matchSearch = !q || 
+          coffee.name.toLowerCase().includes(q) ||
+          coffee.origin.toLowerCase().includes(q) ||
+          coffee.species.toLowerCase().includes(q) ||
+          coffee.shortDesc.toLowerCase().includes(q) ||
+          coffee.tastingNotes.some(note => note.toLowerCase().includes(q));
+
+        return matchSpecies && matchRegion && matchSearch;
+      });
+
+      // 2. Urutkan data
+      filtered.sort((a, b) => {
+        if (sortBy === 'index-asc') return a.id - b.id;
+        if (sortBy === 'acidity-desc') return b.metrics.acidity - a.metrics.acidity;
+        if (sortBy === 'body-desc') return b.metrics.body - a.metrics.body;
+        if (sortBy === 'altitude-desc') return b.altitudeNumeric - a.altitudeNumeric;
+        return 0;
+      });
+
+      // Update counter
+      visibleCountEl.textContent = filtered.length;
+
+      // Tampilkan empty state bila kosong
+      if (filtered.length === 0) {
+        catalogGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      // Generate HTML setiap kartu
+      catalogGrid.innerHTML = filtered.map(coffee => {
+        const speciesBadgeColor = 
+          coffee.species === 'Arabika' ? 'text-coffeeLeaf border-coffeeLeaf/40 bg-coffeeLeaf/10' :
+          coffee.species === 'Robusta' ? 'text-terracotta border-terracotta/40 bg-terracotta/10' :
+          'text-espresso border-espresso/30 bg-espresso/5';
+
+        const notesHtml = coffee.tastingNotes.map(note => 
+          `<span class="font-mono text-[11px] px-2 py-0.5 bg-parchmentDark border border-borderHairline text-roast rounded-sm">${note}</span>`
+        ).join('');
+
+        return `
+          <article 
+            onclick="openModalById(${coffee.id})"
+            class="specimen-card bg-parchment border border-borderHairline rounded-sm overflow-hidden flex flex-col justify-between cursor-pointer group"
+          >
+            <div>
+              <!-- Card Top Metadata Header -->
+              <div class="px-4 py-2.5 border-b border-borderHairline bg-parchmentDark/60 flex items-center justify-between font-mono text-xs">
+                <span class="font-semibold text-espresso">${coffee.indexCode}</span>
+                <span class="px-2 py-0.5 text-[10px] uppercase tracking-wider border rounded-sm font-medium ${speciesBadgeColor}">
+                  ${coffee.species}
+                </span>
+              </div>
+
+              <!-- Image Container -->
+              <div class="aspect-[16/10] w-full overflow-hidden border-b border-borderHairline bg-parchmentDark relative">
+                <img 
+                  src="${coffee.image}" 
+                  alt="${coffee.name}"
+                  loading="lazy"
+                  onerror="handleImageFallback(this, '${coffee.name.replace(/'/g, "\\'")}', '${coffee.species} • ${coffee.origin.split(',').pop().trim()}')"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute bottom-2.5 left-2.5 bg-parchment/95 backdrop-blur-xs border border-borderHairline px-2.5 py-1 rounded-sm">
+                  <span class="font-mono text-[10px] text-espresso font-medium">${coffee.altitude}</span>
+                </div>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-5">
+                <div class="font-mono text-[11px] text-terracotta uppercase tracking-wider mb-1">
+                  ${coffee.origin}
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-espresso group-hover:text-terracotta transition-colors leading-snug mb-2.5">
+                  ${coffee.name}
+                </h3>
+                <p class="text-sm text-roast leading-relaxed line-clamp-3 mb-4">
+                  ${coffee.shortDesc}
+                </p>
+
+                <!-- Tasting Notes Pills -->
+                <div class="flex flex-wrap gap-1.5 mb-2">
+                  ${notesHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer Technical Summary -->
+            <div class="px-5 py-3 border-t border-borderHairline bg-parchmentDark/40 flex items-center justify-between font-mono text-[11px] text-roast">
+              <span>PROSES: <strong class="text-espresso font-medium">${coffee.process.split(' ')[0]}</strong></span>
+              <span class="text-espresso group-hover:text-terracotta font-medium flex items-center gap-1">
+                Detail Spesimen <span>→</span>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Render Bar Indikator Sensori (1 - 10)
+     */
+    function renderMetricBar(label, value, description) {
+      const percentage = value * 10;
+      return `
+        <div>
+          <div class="flex justify-between items-baseline mb-1">
+            <span class="font-mono text-xs uppercase tracking-wider text-espresso font-medium">${label}</span>
+            <span class="font-mono text-xs text-terracotta font-semibold">${value}/10 <span class="text-roast/70 font-normal">(${description})</span></span>
+          </div>
+          <div class="w-full h-2 bg-parchmentDark border border-borderHairline rounded-sm overflow-hidden">
+            <div class="h-full bg-espresso transition-all duration-500" style="width: ${percentage}%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Buka Modal Detail Spesimen
+     */
+    function openModalById(id) {
+      const coffee = coffeeCatalog.find(item => item.id === id);
+      if (!coffee) return;
+
+      modalIndexEl.textContent = `SPESIMEN ${coffee.indexCode}`;
+      modalSpeciesBadgeEl.textContent = `SPESIES: ${coffee.species}`;
+      modalRegionBadgeEl.textContent = coffee.region.toUpperCase();
+
+      const acidityDesc = coffee.metrics.acidity >= 8 ? 'Cerah / Tinggi' : coffee.metrics.acidity >= 5 ? 'Sedang / Seimbang' : 'Rendah / Lembut';
+      const bodyDesc = coffee.metrics.body >= 8 ? 'Tebal / Kental' : coffee.metrics.body >= 6 ? 'Medium / Bulat' : 'Ringan / Tea-like';
+      const sweetDesc = coffee.metrics.sweetness >= 8 ? 'Sangat Manis' : coffee.metrics.sweetness >= 6 ? 'Manis Alami' : 'Halus';
+      const caffeineDesc = coffee.metrics.caffeine >= 8 ? 'Tinggi' : coffee.metrics.caffeine >= 5 ? 'Sedang' : 'Rendah';
+
+      const brewBadges = coffee.brewMethods.map(method => `
+        <span class="px-3 py-1.5 bg-parchmentDark border border-espresso/30 text-espresso font-mono text-xs rounded-sm">
+          ☕ ${method}
+        </span>
+      `).join('');
+
+      const notesBadges = coffee.tastingNotes.map(note => `
+        <span class="px-2.5 py-1 bg-coffeeLeaf/10 border border-coffeeLeaf/40 text-coffeeLeaf font-mono text-xs font-medium rounded-sm">
+          ${note}
+        </span>
+      `).join('');
+
+      modalContentEl.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+          
+          <!-- Left Column: Visual & Technical Specs -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-espresso bg-parchmentDark">
+              <img 
+                src="${coffee.image}" 
+                alt="${coffee.name}"
+                onerror="handleImageFallback(this, '${coffee.name.replace(/'/g, "\\'")}', '${coffee.species} • ${coffee.origin}')"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Technical Spec Sheet Table -->
+            <div class="border border-borderHairline bg-parchmentDark p-4 rounded-sm space-y-2.5 font-mono text-xs">
+              <div class="text-[11px] uppercase tracking-widest text-terracotta border-b border-borderHairline pb-2 mb-2 font-semibold">
+                Lembar Data Agronomi & Seduh
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-roast">Varietas:</span>
+                <span class="text-espresso font-medium text-right">${coffee.variety}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-roast">Ketinggian:</span>
+                <span class="text-espresso font-medium text-right">${coffee.altitude}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-roast">Proses:</span>
+                <span class="text-espresso font-medium text-right">${coffee.process}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-roast">Profil Sangrai:</span>
+                <span class="text-espresso font-medium text-right">${coffee.roastLevel}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-roast">Suhu Seduh Ideal:</span>
+                <span class="text-espresso font-medium text-right">${coffee.brewTemp}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Description & Sensory Profile -->
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-wider text-terracotta mb-1">${coffee.origin}</p>
+              <h2 id="modal-title" class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight mb-4">
+                ${coffee.name}
+              </h2>
+
+              <!-- Tasting Notes -->
+              <div class="mb-5">
+                <span class="block font-mono text-[11px] uppercase tracking-wider text-roast mb-2">Catatan Cita Rasa Utama</span>
+                <div class="flex flex-wrap gap-2">
+                  ${notesBadges}
+                </div>
+              </div>
+
+              <!-- Editorial Narrative -->
+              <div class="space-y-3 text-sm sm:text-base text-roast leading-relaxed border-t border-borderHairline pt-4">
+                <p>${coffee.fullHistory}</p>
+              </div>
+            </div>
+
+            <!-- Sensory Metrics Bars -->
+            <div class="border-t border-borderHairline pt-5 space-y-3.5">
+              <span class="block font-mono text-[11px] uppercase tracking-wider text-espresso font-semibold">Profil Sensori & Struktur Cangkir</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${renderMetricBar('Keasaman (Acidity)', coffee.metrics.acidity, acidityDesc)}
+                ${renderMetricBar('Kekentalan (Body)', coffee.metrics.body, bodyDesc)}
+                ${renderMetricBar('Rasa Manis (Sweetness)', coffee.metrics.sweetness, sweetDesc)}
+                ${renderMetricBar('Kadar Kafein', coffee.metrics.caffeine, caffeineDesc)}
+              </div>
+            </div>
+
+            <!-- Recommended Brewing Methods -->
+            <div class="border-t border-borderHairline pt-5">
+              <span class="block font-mono text-[11px] uppercase tracking-wider text-roast mb-2.5">Rekomendasi Metode Penyeduhan</span>
+              <div class="flex flex-wrap gap-2">
+                ${brewBadges}
+              </div>
+            </div>
+          </div>
+
+        </div>
+      `;
+
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /**
+     * Tutup Modal Detail
+     */
+    function closeModal() {
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * Reset seluruh filter ke kondisi awal
+     */
+    function resetAllFilters() {
+      activeSpecies = 'all';
+      activeRegion = 'all';
+      searchQuery = '';
+      sortBy = 'index-asc';
+
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      sortSelect.value = 'index-asc';
+
+      updateFilterButtons('.filter-species-btn', 'species', 'all');
+      updateFilterButtons('.filter-region-btn', 'region', 'all');
+      renderCatalog();
+    }
+
+    /**
+     * Helper memperbarui tampilan tombol filter aktif
+     */
+    function updateFilterButtons(selector, dataAttr, activeValue) {
+      document.querySelectorAll(selector).forEach(btn => {
+        if (btn.dataset[dataAttr] === activeValue) {
+          btn.classList.remove('bg-parchment', 'text-roast', 'border-borderHairline');
+          btn.classList.add('bg-espresso', 'text-parchment', 'border-espresso');
+        } else {
+          btn.classList.remove('bg-espresso', 'text-parchment', 'border-espresso');
+          btn.classList.add('bg-parchment', 'text-roast', 'border-borderHairline');
+        }
+      });
+    }
+
+    // Event Listeners: Filter Spesies
+    document.querySelectorAll('.filter-species-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeSpecies = btn.dataset.species;
+        updateFilterButtons('.filter-species-btn', 'species', activeSpecies);
+        renderCatalog();
+      });
+    });
+
+    // Event Listeners: Filter Wilayah
+    document.querySelectorAll('.filter-region-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeRegion = btn.dataset.region;
+        updateFilterButtons('.filter-region-btn', 'region', activeRegion);
+        renderCatalog();
+      });
+    });
+
+    // Event Listener: Real-time Search
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.length > 0) {
+        clearSearchBtn.classList.remove('hidden');
+      } else {
+        clearSearchBtn.classList.add('hidden');
+      }
+      renderCatalog();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInput.focus();
+      renderCatalog();
+    });
+
+    // Event Listener: Sort
+    sortSelect.addEventListener('change', (e) => {
+      sortBy = e.target.value;
+      renderCatalog();
+    });
+
+    // Event Listeners: Modal Close
+    closeModalBtn.addEventListener('click', closeModal);
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    // Inisialisasi awal saat DOM dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>
